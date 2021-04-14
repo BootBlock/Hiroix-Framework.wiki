@@ -1,18 +1,7 @@
-Welcome to the Hiroix Framework.
+Welcome to the Hiroix Framework ("HF"). Below is information on how to use the framework with your own applications. This wiki documentation will be an on-going process as there is a lot to cover and certain things may be in a state of flux.
 
-# Command Line Arguments
-* `nomutex`
-
-Does not create a mutex. To be written.
-
-* `nopgo`, `safemode`
-
-...
-
-* `noplugins`, `safemode`
-
-...
-
-* `delay`
-
-...
+# Introduction to Hiroix Framework
+1. Assemblies
+1. Application Lifecycle
+    1. AppPaths
+    1. AppSettings
