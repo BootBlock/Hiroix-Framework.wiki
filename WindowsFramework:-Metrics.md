@@ -164,8 +164,8 @@ internal partial class Settings : Form, IMetrics
         if (metrics.Size.HasValue)
             this.Size = metrics.Size.Value;
 
-        if (!string.IsNullOrEmpty(metrics.ActiveTabPageName))
-            this.tabMain.SelectedTab = (TabPage)this.Controls[metrics.ActiveTabPageName];
+        if (metrics.ActiveTabPageName.HasValue)
+            this.tabMain.SelectedTab = (TabPage)this.Controls[metrics.ActiveTabPageName.Value];
     }
 
     public void SetMetrics(MetricsFile file)
