@@ -37,10 +37,10 @@ First, we start by giving this particular metrics "bag" a name; a unique name sh
 public string MetricsName => this.Name;
 ```
 
-Next, we'll need to provide the Setting and Getting implementations.
+Next, we'll need to provide the Set and Get implementations.
 
 ### SetMetrics
-`SetMetrics` is used for setting - that is, storing - current metric information, which is then persisted out to disk. This involves creating an instance of our previously-defined `SettingsMetrics` class, setting its relevant properties, and then inserting it within the main metrics collection.
+`SetMetrics` is used for setting metric information, which is then persisted out to disk. This involves creating an instance of our previously-defined `SettingsMetrics` class, setting its relevant properties, and then inserting it within the main metrics collection.
 
 ```csharp
 public void SetMetrics(MetricsFile file)
@@ -53,5 +53,72 @@ public void SetMetrics(MetricsFile file)
     };
 
     file.Set(this, metrics);
+}
+```
+
+When the form is closed, `SetMetrics` will be called by the framework so the form's current settings can be persisted across sessions.
+
+### GetMetrics
+To load metrics from a previous session, we'll use `GetMetrics`; its job is to fetch the metrics we're interested in (`SettingsMetrics`, in this example) and apply it to the form.
+
+```csharp
+public void GetMetrics(MetricsFile file)
+{
+    var metrics = file.Get<SettingsMetrics>(this);
+
+    // If no metrics from a previous session are available, then just bail.
+    if (metrics is null) return;
+
+    if (metrics.Location.HasValue)
+        this.Location = metrics.Location.Value;
+
+    if (metrics.Size.HasValue)
+        this.Size = metrics.Size.Value;
+
+    // Not included: sanity checking the name to ensure it's valid.
+    // Alternative: the Populated() helper can be used instead of string.IsNullOrEmpty.
+    if (!string.IsNullOrEmpty(metrics.ActiveTabPageName))
+        this.tabMain.SelectedTab = (TabPage)this.Controls[metrics.ActiveTabPageName];
+}
+```
+
+## Putting It Altogether
+Now that we've implemented `IMetrics`, we can tell the framework to make use of our implementation; there are two ways to do this.
+
+### Automatically
+The `Program.App.Forms.Register()` method will take care of registering our form with the framework so the metrics can be loaded and saved without any further code.
+
+```csharp
+Program.App.Forms.Register(this);
+```
+
+The above code is all it takes. Within the `Register()` call, the following sequence will take place.
+
+* The form will be added to the `Program.App.Forms.Active` collection.
+* The form's `GetMetrics` implementation will be called.
+* The form's FormClosed event will be subscribed to so the framework can unregister the form when it is closed.
+
+As the FormClosed line eludes to, there is no need to manually call `Program.App.Forms.Unregister()` as the `Register()` call will ensure that is done automatically.
+
+### Manually
+If you would rather manually add the form to the `Program.App.Forms.Active` collection and manage your own Get/Set metrics calls, you can do the below.
+
+In the form's `FormLoad` event, use:
+
+```csharp
+if (!this.DesignMode)
+{
+    WindowsFramework.Instance?.Forms.Active.Add(this);
+    WindowsFramework.Instance?.GetMetrics(this);
+}
+```
+
+In the form's `FormClosed` event, use:
+
+```csharp
+if (!this.DesignMode)
+{
+    WindowsFramework.Instance?.SetMetrics(this);
+    WindowsFramework.Instance?.Forms.Active.Remove(this);
 }
 ```
