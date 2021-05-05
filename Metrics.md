@@ -122,6 +122,7 @@ if (!this.DesignMode)
 }
 ```
 
+### Full Code Example
 Our completed code looks like the following, with irrelevant parts hidden for clarity.
 
 ```csharp
@@ -149,8 +150,6 @@ internal partial class Settings : Form, IMetrics
         if (metrics.Size.HasValue)
             this.Size = metrics.Size.Value;
 
-        // The Populated() helper can be used instead of string.IsNullOrEmpty.
-        // Not included: sanity checking the name to ensure it's valid.
         if (!string.IsNullOrEmpty(metrics.ActiveTabPageName))
             this.tabMain.SelectedTab = (TabPage)this.Controls[metrics.ActiveTabPageName];
     }
@@ -169,12 +168,11 @@ internal partial class Settings : Form, IMetrics
 #endregion
 }
 
-/// <summary>Contains metric information for the <see cref="Settings"/> form.</summary>
 public class SettingsMetrics : Metric
 {
-    public Point Location { get; set; }
-    public Size Size { get; set; }
+    public Point? Location { get; set; }
+    public Size? Size { get; set; }
 
-    public string ActiveTabPageName { get; set; }
+    public string? ActiveTabPageName { get; set; }
 }
 ```
