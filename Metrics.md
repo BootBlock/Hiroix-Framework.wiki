@@ -1,4 +1,4 @@
-[This page is work-in-progress]
+_[This page is work-in-progress as the Forms support in Hiroix Framework is being reworked slightly to make the below easier]_
 
 For HF to persist metrics for a Form and/or its children, the Form will need to implement the `IMetrics` interface. Any arbitrary information can be stored and retrieved for the form and any controls within interface using `SetMetrics` and `GetMetrics`.
 
@@ -31,10 +31,10 @@ public class SettingsMetrics : Metric
 Now that we've specified we're implementing `IMetrics` and the class which to contain the metric information, we'll need to implement the relevant members of the interface.
 
 ### MetricsName
-First, we start by giving this particular metrics "bag" a name; a unique name should be specified for each `IMetric`s implementation as to not clash with other implementations that we may have elsewhere (eg. the application's main form) as all `IMetric` are stored within a single collection.
+First, we start by giving this particular metrics "bag" a name; a unique name should be specified for each `IMetric`s implementation as to not clash with other implementations that we may have elsewhere (eg. the application's main form) as all `IMetric` are stored within a single collection. We're using the name of the current Form, here (eg. `Settings`).
 
 ```csharp
-public string MetricsName => "Settings";
+public string MetricsName => this.Name;
 ```
 
 Next, we'll need to provide the Setting and Getting implementations.
