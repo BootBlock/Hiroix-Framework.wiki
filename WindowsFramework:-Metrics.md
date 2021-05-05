@@ -74,8 +74,8 @@ public void GetMetrics(MetricsFile file)
 
     // The Populated() extension method can be used instead of IsNullOrEmpty.
     // Not included: validating the name to ensure it's valid.
-    if (!string.IsNullOrEmpty(metrics.ActiveTabPageName))
-        this.tabMain.SelectedTab = (TabPage)this.Controls[metrics.ActiveTabPageName];
+    if (metrics.ActiveTabPageName.HasValue)
+        this.tabMain.SelectedTab = (TabPage)this.Controls[metrics.ActiveTabPageName.Value];
 }
 ```
 
