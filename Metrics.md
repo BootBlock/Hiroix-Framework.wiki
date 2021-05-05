@@ -18,10 +18,10 @@ In this example, we'll be storing the size of the form, its `Location`, `Size`, 
 /// <summary>Contains metric information for the <see cref="Settings"/> form.</summary>
 public class SettingsMetrics : Metric
 {
-    public Point Location { get; set; }
-    public Size Size { get; set; }
+    public Point? Location { get; set; }
+    public Size? Size { get; set; }
 
-    public string ActiveTabPageName { get; set; }
+    public string? ActiveTabPageName { get; set; }
 }
 ```
 
@@ -72,16 +72,16 @@ public void GetMetrics(MetricsFile file)
     if (metrics.Size.HasValue)
         this.Size = metrics.Size.Value;
 
-    // The Populated() helper can be used instead of string.IsNullOrEmpty.
-    // Not included: sanity checking the name to ensure it's valid.
+    // The Populated() extension method can be used instead of IsNullOrEmpty.
+    // Not included: validating the name to ensure it's valid.
     if (!string.IsNullOrEmpty(metrics.ActiveTabPageName))
         this.tabMain.SelectedTab = (TabPage)this.Controls[metrics.ActiveTabPageName];
 }
 ```
 
-We're using nulllable properties (and checking the corresponding `HasValue` boolean) to ensure we don't overwrite any default form/tabMain properties with invalid values.
+We're using nulllable properties (and checking the corresponding `HasValue` boolean) to ensure we don't overwrite any default form/tabMain properties with unwanted values.
 
-## Putting It Altogether
+## Putting It All Together
 Now that we've implemented `IMetrics`, we can tell the framework to make use of our implementation; there are two ways to do this.
 
 ### Automatically
@@ -93,13 +93,21 @@ Within the form's `Load` event, use:
 Program.App.Forms.Register(this);
 ```
 
+> Note: The `Register()` call isn't required for the application's main form (`Program.App.Forms.MainForm`) as it'll be performed automatically by the framework if the form has an implementation of `IMetrics`.
+
 Within the `Register()` call, the following sequence will take place.
 
-1. The form will be added to the `Program.App.Forms.Active` collection.
-1. The form's `GetMetrics` implementation will be called.
-1. The form's `FormClosed` event will be subscribed to so the framework can unregister the form when it is closed.
+1. The form is added to the `Program.App.Forms.Active` collection.
+1. The form's `GetMetrics` implementation is called.
+1. The form's `FormClosed` event is subscribed to so the framework can unregister the form when it is closed.
 
 As the `FormClosed` line alludes to, there is no need to manually call `Program.App.Forms.Unregister()` as the `Register()` call will ensure that is done automatically for us.
+
+Within `Unregister()` (either called automatically via **step 3** above or manually by yourself), the following sequence takes place.
+
+1. The form's `FormClosed` event is unsubscribed from.
+1. The form's `SetMetrics` implementation is called.
+1. The form is removed from the `Program.App.Forms.Active` collection.
 
 ### Manually
 If you would rather manually add the form to the `Program.App.Forms.Active` collection and manage your own Get/Set metrics calls, you can use the following code snippets.
@@ -128,6 +136,8 @@ if (!this.DesignMode)
 Our completed code looks like the following, with irrelevant parts hidden for clarity.
 
 ```csharp
+#nullable enable
+
 internal partial class Settings : Form, IMetrics
 {
 
