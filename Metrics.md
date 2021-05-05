@@ -176,3 +176,5 @@ public class SettingsMetrics : Metric
     public string? ActiveTabPageName { get; set; }
 }
 ```
+
+_A helper class will be added to remove the need to write an implementation of `Metric` if all that is required is to store the size and location of a form._
