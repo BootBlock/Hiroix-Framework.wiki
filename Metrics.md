@@ -87,11 +87,13 @@ Now that we've implemented `IMetrics`, we can tell the framework to make use of 
 ### Automatically
 The `Program.App.Forms.Register()` method will take care of registering our form with the framework so the metrics can be loaded and saved without any further code.
 
+Within the form's `Load` event, use:
+
 ```csharp
 Program.App.Forms.Register(this);
 ```
 
-The above code is all it takes. Within the `Register()` call, the following sequence will take place.
+Within the `Register()` call, the following sequence will take place.
 
 1. The form will be added to the `Program.App.Forms.Active` collection.
 1. The form's `GetMetrics` implementation will be called.
@@ -102,7 +104,7 @@ As the `FormClosed` line alludes to, there is no need to manually call `Program.
 ### Manually
 If you would rather manually add the form to the `Program.App.Forms.Active` collection and manage your own Get/Set metrics calls, you can use the following code snippets.
 
-In the form's `FormLoad` event, use:
+In the form's `Load` event, use:
 
 ```csharp
 if (!this.DesignMode)
