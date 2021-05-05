@@ -5,3 +5,6 @@ Welcome to the Hiroix Framework ("HF"). Below is information on how to use the f
 1. Application Lifecycle
     1. AppPaths
     1. AppSettings
+    1. WindowsFramework
+        1. [Metrics](Metrics)
+
