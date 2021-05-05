@@ -140,9 +140,7 @@ internal partial class Settings : Form, IMetrics
     public void GetMetrics(MetricsFile file)
     {
         var metrics = file.Get<SettingsMetrics>(this);
-
-        // If no metrics from a previous session are available, then just bail.
-        if (metrics is null) return;
+       if (metrics is null) return;
 
         if (metrics.Location.HasValue)
             this.Location = metrics.Location.Value;
