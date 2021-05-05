@@ -142,8 +142,6 @@ if (!this.DesignMode)
 Our completed code looks like the following, with irrelevant parts hidden for clarity.
 
 ```csharp
-#nullable enable
-
 internal partial class Settings : Form, IMetrics
 {
 
