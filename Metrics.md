@@ -122,7 +122,7 @@ if (!this.DesignMode)
 }
 ```
 
-In the form's `FormClosed` event, use:
+In the form's `FormClosed` event, use either:
 
 ```csharp
 if (!this.DesignMode)
@@ -130,6 +130,13 @@ if (!this.DesignMode)
     WindowsFramework.Instance?.SetMetrics(this);
     WindowsFramework.Instance?.Forms.Active.Remove(this);
 }
+```
+
+or:
+
+```csharp
+if (!this.DesignMode)
+    Program.App.Forms.Unregister(this);
 ```
 
 ### Full Code Example
