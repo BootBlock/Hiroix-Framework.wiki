@@ -53,7 +53,7 @@ public void SetMetrics(MetricsFile file)
 }
 ```
 
-When the form is closed, `SetMetrics` will be called by the framework so the form's current settings can be persisted across sessions to them be picked-up later by `GetMetrics`.
+When the form is closed, `SetMetrics` will be called by the framework so the form's current settings can be persisted across sessions so they can be picked-up later by `GetMetrics`.
 
 ### GetMetrics
 To load metrics from a previous session, we'll use `GetMetrics`; its job is to fetch the metrics we're interested in (`SettingsMetrics`, in this example) and apply it to the form.
