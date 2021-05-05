@@ -1,4 +1,4 @@
-For the Hiroix Framework to persist metrics for a Form and - optionally - its children, the Form will need to implement the `IMetrics` interface. Any arbitrary information can be stored and retrieved for the form (and any controls) using `SetMetrics` and `GetMetrics`.
+For the Hiroix Framework to persist metrics (location and sizing information) for a Form and - optionally - its children, the Form will need to implement the `IMetrics` interface. Any arbitrary information can be stored and retrieved for the form (and any controls) using `SetMetrics` and `GetMetrics`.
 
 ## Implementing `IMetrics`
 To begin adding support for metrics to our `Form` (and, optionally, any child controls), specify the `IMetrics` interface on your `Form` class. In this example, we'll be adding metrics to a `Settings` form.
