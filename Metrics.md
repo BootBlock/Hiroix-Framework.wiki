@@ -1,7 +1,7 @@
 For the Hiroix Framework to persist metrics for a Form and - optionally - its children, the Form will need to implement the `IMetrics` interface. Any arbitrary information can be stored and retrieved for the form (and any controls) using `SetMetrics` and `GetMetrics`.
 
 ## Implementing `IMetrics`
-To begin adding support for metrics to our `Form` (and, optionally, any child controls), specify the `IMetrics` interface on your `Form` class. In this example, we'll be adding metrics to a non-modal `Settings` form. The modality of the form is explicitly mentioned here as a Settings form would typically be modal, but in this example we're being non-modal so we can store the form's `WindowState` for a more complete example.
+To begin adding support for metrics to our `Form` (and, optionally, any child controls), specify the `IMetrics` interface on your `Form` class. In this example, we'll be adding metrics to a `Settings` form.
 
 ```csharp
 internal partial class Settings : Form, IMetrics
