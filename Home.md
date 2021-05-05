@@ -6,5 +6,4 @@ Welcome to the Hiroix Framework ("HF"). Below is information on how to use the f
     1. AppPaths
     1. AppSettings
     1. WindowsFramework
-        1. [Metrics](WindowsFramework:-Metrics)
-
+        1. [Metrics](WindowsFramework%3A%2DMetrics)
