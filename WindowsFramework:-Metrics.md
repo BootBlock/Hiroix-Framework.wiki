@@ -97,6 +97,7 @@ Program.App.Forms.Register(this);
 Within the `Register()` call, the following sequence will take place.
 
 1. The form is added to the `Program.App.Forms.Active` collection.
+1. The form has the current Material renderer style applied to it (`Program.App.Forms.ApplyMaterial()`).
 1. The form's `GetMetrics` implementation is called.
 1. The form's `FormClosed` event is subscribed to so the framework can unregister the form when it is closed.
 
