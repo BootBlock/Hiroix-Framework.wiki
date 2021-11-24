@@ -27,6 +27,8 @@ public class SettingsMetrics : Metric
 }
 ```
 
+> Note: The `DefaultValue` attribute can be used to specify the default value of a property so it won't be serialised to disk if it hasn't actually been changed. This reduces the amount of (de)serialisation processing and prevents any future changes to the property's default value from being ignored as the prior default serialised value won't be present.
+
 Now that we've specified we're implementing `IMetrics` and the class which to contain the metric information, we'll need to implement the relevant members of the interface to make use of the properties we provided.
 
 ### MetricsName
@@ -158,7 +160,7 @@ internal partial class Settings : Form, IMetrics
 
     public void GetMetrics(MetricsFile file)
     {
-        var metrics = file.Get<SettingsMetrics>(this);
+       var metrics = file.Get<SettingsMetrics>(this);
        if (metrics is null) return;
 
         if (metrics.Location.HasValue)
