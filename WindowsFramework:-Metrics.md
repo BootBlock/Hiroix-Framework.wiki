@@ -94,7 +94,7 @@ Within the form's `Load` event, use:
 Program.App.Forms.Register(this);
 ```
 
-> Note: The `Register()` call isn't required for the application's main form (`Program.App.Forms.MainForm`) as it'll be performed automatically by the framework if the form has an implementation of `IMetrics`.
+> Note: The `Register()` call isn't required for the application's main form (`Program.App.Forms.MainForm`) or if using `MaterialForm` as it'll be performed automatically by the framework if the form has an implementation of `IMetrics`.
 
 Within the `Register()` call, the following sequence will take place.
 
