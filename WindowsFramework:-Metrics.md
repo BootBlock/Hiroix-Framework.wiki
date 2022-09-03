@@ -32,7 +32,7 @@ public class SettingsMetrics : Metric
 Now that we've specified we're implementing `IMetrics` and the class which to contain the metric information, we'll need to implement the relevant members of the interface to make use of the properties we provided.
 
 ### MetricsName
-First, we start by giving this particular metrics "bag" a name; a unique name should be specified for each `IMetric`s implementation as to not clash with other implementations that we may have elsewhere (eg. the application's main form) as all `IMetric` are stored within a single collection. We're using the name of the current Form, here (eg. `Settings`).
+First, we start by giving this particular metrics "bag" a name; a unique name should be specified for each `IMetric`s implementation as to not clash with other implementations that we may have elsewhere (eg. the application's main form) as all `IMetric`s are stored within a single collection. We're using the name of the current Form, here (eg. `Settings`).
 
 ```csharp
 public string MetricsName => this.Name;
