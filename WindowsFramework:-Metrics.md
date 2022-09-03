@@ -119,7 +119,7 @@ If you would rather manually add the form to the `Program.App.Forms.Active` coll
 In the form's `Load` event, use:
 
 ```csharp
-if (!this.DesignMode)
+if (!this.DesignMode && !this.IsAncestorSiteInDesignMode)
 {
     WindowsFramework.Instance?.Forms.Active.Add(this);
     WindowsFramework.Instance?.GetMetrics(this);
@@ -129,7 +129,7 @@ if (!this.DesignMode)
 In the form's `FormClosed` event, use either:
 
 ```csharp
-if (!this.DesignMode)
+if (!this.DesignMode && !this.IsAncestorSiteInDesignMode)
 {
     WindowsFramework.Instance?.SetMetrics(this);
     WindowsFramework.Instance?.Forms.Active.Remove(this);
