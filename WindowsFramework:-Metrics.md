@@ -139,7 +139,7 @@ if (!this.DesignMode && !this.IsAncestorSiteInDesignMode)
 or:
 
 ```csharp
-if (!this.DesignMode)
+if (!this.DesignMode && this.IsAncestorSiteInDesignMode)
     Program.App.Forms.Unregister(this);
 ```
 
